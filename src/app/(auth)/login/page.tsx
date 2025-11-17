@@ -21,6 +21,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Logo } from '@/components/logo';
 import { useToast } from '@/hooks/use-toast';
+import { Separator } from '@/components/ui/separator';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -86,6 +87,17 @@ export default function LoginPage() {
           </div>
         </CardFooter>
       </form>
+       <div className="relative my-4">
+          <Separator />
+          <p className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-card px-2 text-xs text-muted-foreground">OR</p>
+       </div>
+
+        <div className="p-6 pt-0 text-center text-sm">
+            Are you a vendor?{' '}
+            <Link href="/vendor-signup" className="underline text-accent font-semibold">
+              Register your business
+            </Link>
+        </div>
     </Card>
   );
 }

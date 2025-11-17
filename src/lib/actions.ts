@@ -80,6 +80,47 @@ export async function signupAction(
   return { message: 'Signup successful!', success: true };
 }
 
+const vendorSignupSchema = z.object({
+    name: z.string().min(3, { message: 'Shop name is required.' }),
+    email: z.string().email({ message: 'Please enter a valid email.' }),
+    contact: z.string().regex(/^\d{10}$/, { message: 'Enter a valid 10-digit phone number.' }),
+    password: z.string().min(6, { message: 'Password must be at least 6 characters.' }),
+    confirmPassword: z.string(),
+    address: z.string().min(10, { message: 'Please enter a full address.' }),
+    price_per_can: z.coerce.number().positive({ message: 'Price must be positive.' }),
+    delivery_time_estimate: z.string().min(3, { message: 'Please provide a delivery estimate.'}),
+  })
+  .refine(data => data.password === data.confirmPassword, {
+    message: "Passwords don't match",
+    path: ['confirmPassword'],
+  });
+
+export async function vendorSignupAction(
+  prevState: FormState,
+  formData: FormData
+): Promise<FormState> {
+  const validatedFields = vendorSignupSchema.safeParse(
+    Object.fromEntries(formData.entries())
+  );
+
+  if (!validatedFields.success) {
+    return {
+      message: 'Invalid form data. Please check all fields.',
+      success: false,
+      errors: validatedFields.error.flatten().fieldErrors,
+    };
+  }
+
+  // In a real application, you would:
+  // 1. Create a user in Firebase Auth with the email and password.
+  // 2. Create a new vendor document in Firestore with the validated data.
+  console.log('New vendor signup:', validatedFields.data);
+
+  await new Promise(res => setTimeout(res, 1000));
+
+  return { message: 'Vendor signup successful!', success: true };
+}
+
 
 const orderSchema = z.object({
     vendorId: z.string(),
