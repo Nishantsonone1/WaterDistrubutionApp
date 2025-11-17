@@ -1,0 +1,102 @@
+'use server';
+
+import { redirect } from 'next/navigation';
+import { z } from 'zod';
+
+// Mock server actions for demonstration purposes.
+// In a real app, you would interact with Firebase here.
+
+export type FormState = {
+  message: string;
+  success: boolean;
+  errors?: Record<string, string[] | undefined>;
+};
+
+const loginSchema = z.object({
+  email: z.string().email({ message: 'Please enter a valid email.' }),
+  password: z.string().min(1, { message: 'Password is required.' }),
+});
+
+export async function loginAction(
+  prevState: FormState,
+  formData: FormData
+): Promise<FormState> {
+  const validatedFields = loginSchema.safeParse(
+    Object.fromEntries(formData.entries())
+  );
+
+  if (!validatedFields.success) {
+    return {
+      message: 'Invalid form data.',
+      success: false,
+      errors: validatedFields.error.flatten().fieldErrors,
+    };
+  }
+
+  // Simulate network latency
+  await new Promise(res => setTimeout(res, 1000));
+
+  // Simulate a successful login
+  // In a real app, you'd set a session cookie here.
+  // The client-side useAuth hook will handle the redirect.
+  return { message: 'Login successful!', success: true };
+}
+
+const signupSchema = z
+  .object({
+    name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
+    email: z.string().email({ message: 'Please enter a valid email.' }),
+    password: z
+      .string()
+      .min(6, { message: 'Password must be at least 6 characters.' }),
+    confirmPassword: z.string(),
+    address: z.string().min(5, { message: 'Address is required.' }),
+  })
+  .refine(data => data.password === data.confirmPassword, {
+    message: "Passwords don't match",
+    path: ['confirmPassword'],
+  });
+
+export async function signupAction(
+  prevState: FormState,
+  formData: FormData
+): Promise<FormState> {
+  const validatedFields = signupSchema.safeParse(
+    Object.fromEntries(formData.entries())
+  );
+
+  if (!validatedFields.success) {
+    return {
+      message: 'Invalid form data.',
+      success: false,
+      errors: validatedFields.error.flatten().fieldErrors,
+    };
+  }
+
+  // Simulate network latency
+  await new Promise(res => setTimeout(res, 1000));
+
+  // Simulate a successful signup
+  return { message: 'Signup successful!', success: true };
+}
+
+
+const orderSchema = z.object({
+    vendorId: z.string(),
+    quantity: z.coerce.number().min(1)
+});
+
+export async function placeOrderAction(vendorId: string, quantity: number) {
+    const validatedFields = orderSchema.safeParse({ vendorId, quantity });
+
+    if (!validatedFields.success) {
+        throw new Error('Invalid order data.');
+    }
+    
+    // Simulate creating an order in the database
+    console.log('Placing order for:', validatedFields.data);
+    await new Promise(res => setTimeout(res, 1500));
+
+    // Redirect to orders page after placing order
+    redirect('/orders');
+}
