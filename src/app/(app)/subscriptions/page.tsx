@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,7 +18,9 @@ export default async function SubscriptionsPage() {
         title="My Subscriptions"
         description="Manage your recurring deliveries"
       >
-        <Button>+ New</Button>
+        <Button asChild>
+          <Link href="/subscriptions/new">+ New</Link>
+        </Button>
       </PageHeader>
 
       <div className="flex-1 space-y-4 overflow-y-auto px-4 pb-4">
