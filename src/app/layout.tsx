@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { AppContainer } from '@/components/app-container';
@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   icons: {
     apple: '/icon.png',
   },
+};
+
+export const viewport: Viewport = {
   themeColor: '#f0f8ff',
 };
 
