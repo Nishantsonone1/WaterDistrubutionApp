@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useFormState, useFormStatus } from 'react-dom';
-import { loginAction } from '@/lib/actions';
+import { useFormStatus } from 'react-dom';
+import React from 'react';
+import { loginAction, type FormState } from '@/lib/actions';
 import { useAuth } from '@/components/auth-provider';
 
 import { Button } from '@/components/ui/button';
@@ -35,7 +36,7 @@ export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
   const initialState: FormState = { message: '', success: false };
-  const [state, dispatch] = useFormState(loginAction, initialState);
+  const [state, dispatch] = React.useActionState(loginAction, initialState);
 
   useEffect(() => {
     if (state.success) {

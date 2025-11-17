@@ -3,7 +3,8 @@
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useFormStatus } from 'react-dom';
+import React from 'react';
 import { signupAction } from '@/lib/actions';
 import { useAuth } from '@/components/auth-provider';
 
@@ -36,7 +37,7 @@ export default function SignupPage() {
   const router = useRouter();
   const { toast } = useToast();
   const initialState: FormState = { message: '', success: false };
-  const [state, dispatch] = useFormState(signupAction, initialState);
+  const [state, dispatch] = React.useActionState(signupAction, initialState);
 
   useEffect(() => {
     if (state.success) {
