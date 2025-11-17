@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { User, MapPin, LogOut } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 export default function ProfilePage() {
   const { user, logout, loading } = useAuth();
@@ -37,7 +38,9 @@ export default function ProfilePage() {
       <PageHeader
         title="My Profile"
         description="Manage your personal information"
-      />
+      >
+        <ThemeToggle />
+      </PageHeader>
       <div className="flex-1 space-y-6 overflow-y-auto px-4 pb-4">
         <Card>
           <CardHeader className="flex-row items-center gap-4">

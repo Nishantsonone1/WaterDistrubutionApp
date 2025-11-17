@@ -5,6 +5,7 @@ import { VendorOrderList } from '@/components/vendor/vendor-order-list';
 import { Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { VendorStats } from '@/components/vendor/vendor-stats';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,7 +22,9 @@ export default async function VendorDashboardPage() {
       <PageHeader
         title={`${vendorUser.name}`}
         description="Here are your incoming orders."
-      />
+      >
+        <ThemeToggle />
+      </PageHeader>
       <div className="flex-1 space-y-6 overflow-y-auto px-4 pb-4">
         <Suspense fallback={<VendorStats.Skeleton />}>
             <VendorStats orders={orders} />
