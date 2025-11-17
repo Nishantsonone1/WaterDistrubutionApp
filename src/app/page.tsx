@@ -16,7 +16,11 @@ export default function SplashPage() {
     if (!loading) {
       // Redirect based on user's auth state
       if (user) {
-        router.replace('/home');
+        if (user.role === 'vendor') {
+          router.replace('/vendor/dashboard');
+        } else {
+          router.replace('/home');
+        }
       } else {
         router.replace('/login');
       }

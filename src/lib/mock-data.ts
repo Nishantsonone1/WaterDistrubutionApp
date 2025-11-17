@@ -7,7 +7,19 @@ export const MOCK_USER: User = {
   address: '123 Main St, Anytown, USA',
   lat: 28.6139,
   lng: 77.2090,
+  role: 'customer',
 };
+
+export const MOCK_VENDOR_USER: User = {
+  id: 'user_2',
+  email: 'vendor@gangajal.com',
+  name: 'Ganga Jal Services',
+  address: 'Shop 5, Market Complex',
+  lat: 28.61,
+  lng: 77.22,
+  role: 'vendor',
+  vendorId: 'vendor_2'
+}
 
 export const MOCK_VENDORS: Vendor[] = [
   {
@@ -82,6 +94,17 @@ export const MOCK_ORDERS: Order[] = [
     status: 'Delivered',
     deliveryAddress: '123 Main St, Anytown, USA',
   },
+   {
+    id: 'order_3',
+    userId: 'user_1',
+    vendorId: 'vendor_2',
+    vendorName: 'Ganga Jal Services',
+    quantity: 1,
+    totalPrice: 30,
+    orderDate: new Date().toISOString(),
+    status: 'Pending',
+    deliveryAddress: '456 Oak Ave, Othertown, USA',
+  }
 ];
 
 export const MOCK_SUBSCRIPTIONS: Subscription[] = [

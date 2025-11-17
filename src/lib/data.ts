@@ -20,6 +20,11 @@ export async function getOrdersForUser(userId: string): Promise<Order[]> {
   return MOCK_ORDERS.filter(o => o.userId === userId);
 }
 
+export async function getOrdersForVendor(vendorId: string): Promise<Order[]> {
+    await delay(700);
+    return MOCK_ORDERS.filter(o => o.vendorId === vendorId);
+}
+
 export async function getSubscriptionsForUser(userId: string): Promise<Subscription[]> {
   await delay(600);
   return MOCK_SUBSCRIPTIONS.filter(s => s.userId === userId);

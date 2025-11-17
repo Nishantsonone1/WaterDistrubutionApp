@@ -2,6 +2,7 @@
 
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
+import { MOCK_VENDOR_USER } from './mock-data';
 
 // Mock server actions for demonstration purposes.
 // In a real app, you would interact with Firebase here.
@@ -10,6 +11,7 @@ export type FormState = {
   message: string;
   success: boolean;
   errors?: Record<string, string[] | undefined>;
+  role?: 'customer' | 'vendor';
 };
 
 const loginSchema = z.object({
@@ -35,11 +37,14 @@ export async function loginAction(
 
   // Simulate network latency
   await new Promise(res => setTimeout(res, 1000));
+  
+  // Differentiate between vendor and customer
+  const role = validatedFields.data.email === MOCK_VENDOR_USER.email ? 'vendor' : 'customer';
 
   // Simulate a successful login
   // In a real app, you'd set a session cookie here.
   // The client-side useAuth hook will handle the redirect.
-  return { message: 'Login successful!', success: true };
+  return { message: 'Login successful!', success: true, role };
 }
 
 const signupSchema = z
@@ -77,7 +82,7 @@ export async function signupAction(
   await new Promise(res => setTimeout(res, 1000));
 
   // Simulate a successful signup
-  return { message: 'Signup successful!', success: true };
+  return { message: 'Signup successful!', success: true, role: 'customer' };
 }
 
 const vendorSignupSchema = z.object({
@@ -118,7 +123,7 @@ export async function vendorSignupAction(
 
   await new Promise(res => setTimeout(res, 1000));
 
-  return { message: 'Vendor signup successful!', success: true };
+  return { message: 'Vendor signup successful!', success: true, role: 'vendor' };
 }
 
 
@@ -140,4 +145,11 @@ export async function placeOrderAction(vendorId: string, quantity: number) {
 
     // Redirect to orders page after placing order
     redirect('/orders');
+}
+
+export async function updateOrderStatusAction(orderId: string, status: 'Delivered' | 'Cancelled') {
+  console.log(`Updating order ${orderId} to ${status}`);
+  // Simulate database update
+  await new Promise(res => setTimeout(res, 500));
+  redirect('/vendor/dashboard');
 }

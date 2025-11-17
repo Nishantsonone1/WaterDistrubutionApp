@@ -8,14 +8,14 @@ import React, {
   ReactNode,
 } from 'react';
 import type { User } from '@/lib/types';
-import { MOCK_USER } from '@/lib/mock-data';
+import { MOCK_USER, MOCK_VENDOR_USER } from '@/lib/mock-data';
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  login: () => Promise<void>;
+  login: (role?: 'customer' | 'vendor') => Promise<void>;
   logout: () => Promise<void>;
-  signup: () => Promise<void>;
+  signup: (role?: 'customer' | 'vendor') => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -37,16 +37,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => clearTimeout(timer);
   }, []);
 
-  const login = async () => {
+  const login = async (role: 'customer' | 'vendor' = 'customer') => {
     setLoading(true);
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    sessionStorage.setItem('jal-jeevan-user', JSON.stringify(MOCK_USER));
-    setUser(MOCK_USER);
+    await new Promise(resolve => setTimeout(resolve, 500));
+    const userToLogin = role === 'vendor' ? MOCK_VENDOR_USER : MOCK_USER;
+    sessionStorage.setItem('jal-jeevan-user', JSON.stringify(userToLogin));
+    setUser(userToLogin);
     setLoading(false);
   };
 
-  const signup = async () => {
-    await login();
+  const signup = async (role: 'customer' | 'vendor' = 'customer') => {
+    await login(role);
   };
 
   const logout = async () => {

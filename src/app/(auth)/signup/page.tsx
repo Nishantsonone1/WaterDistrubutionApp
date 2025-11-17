@@ -45,10 +45,10 @@ export default function SignupPage() {
         title: 'Account Created!',
         description: 'Welcome to Jal Jeevan.',
       });
-      signup().then(() => {
+      signup(state.role).then(() => {
         router.push('/home');
       });
-    } else if (state.message && state.errors) {
+    } else if (state.message && !state.success) {
        toast({
         variant: 'destructive',
         title: 'Signup Failed',

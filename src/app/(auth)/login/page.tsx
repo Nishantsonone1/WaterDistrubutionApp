@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useFormStatus } from 'react-dom';
@@ -45,10 +45,14 @@ export default function LoginPage() {
         title: 'Login Successful',
         description: 'Welcome back!',
       });
-      login().then(() => {
-         router.push('/home');
+      login(state.role).then(() => {
+         if (state.role === 'vendor') {
+           router.push('/vendor/dashboard');
+         } else {
+           router.push('/home');
+         }
       });
-    } else if (state.message && state.errors) {
+    } else if (state.message && !state.success) {
        toast({
         variant: 'destructive',
         title: 'Login Failed',
@@ -68,12 +72,12 @@ export default function LoginPage() {
         <CardContent className="grid gap-4">
           <div className="grid gap-2">
             <Label htmlFor="email">Email</Label>
-            <Input id="email" name="email" type="email" placeholder="m@example.com" required />
+            <Input id="email" name="email" type="email" placeholder="m@example.com" required defaultValue="vendor@gangajal.com" />
             {state.errors?.email && <p className="text-xs text-destructive">{state.errors.email}</p>}
           </div>
           <div className="grid gap-2">
             <Label htmlFor="password">Password</Label>
-            <Input id="password" name="password" type="password" required />
+            <Input id="password" name="password" type="password" required defaultValue="password" />
             {state.errors?.password && <p className="text-xs text-destructive">{state.errors.password}</p>}
           </div>
         </CardContent>

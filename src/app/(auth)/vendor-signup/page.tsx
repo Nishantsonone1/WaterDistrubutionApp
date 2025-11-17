@@ -45,12 +45,10 @@ export default function VendorSignupPage() {
         title: 'Vendor Account Created!',
         description: 'Welcome to Jal Jeevan.',
       });
-      // For now, we'll just log them in as a regular user.
-      // In a real app, you'd have a separate vendor dashboard.
-      signup().then(() => {
-        router.push('/home');
+      signup(state.role).then(() => {
+        router.push('/vendor/dashboard');
       });
-    } else if (state.message && state.errors) {
+    } else if (state.message && !state.success) {
        toast({
         variant: 'destructive',
         title: 'Signup Failed',

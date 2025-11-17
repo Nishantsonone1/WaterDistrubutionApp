@@ -5,11 +5,13 @@ export interface User {
   address: string;
   lat: number;
   lng: number;
+  role: 'customer' | 'vendor';
+  vendorId?: string;
 }
 
 export interface Vendor {
   id: string;
-  name: string;
+  name:string;
   price_per_can: number;
   address: string;
   latitude: number;
