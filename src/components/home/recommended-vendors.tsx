@@ -53,7 +53,6 @@ export async function RecommendedVendors({ user }: { user: User }) {
   try {
     recommendations = await getVendorRecommendations(input);
   } catch (error) {
-    console.error("Error fetching recommendations:", error);
     // Return null or an empty component if AI fails
     return null;
   }
